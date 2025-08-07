@@ -1,0 +1,87 @@
+# AI-Based Crop Disease Detection using Image Classification
+
+## Case Study Prototype
+
+### Introduction
+
+Crop diseases can significantly impact agricultural productivity. Early and accurate detection is crucial for effective management. This case study presents a prototype system that uses deep learning and transfer learning (MobileNetV2) to classify crop diseases from leaf images, with a user-friendly web interface for farmers and agronomists.
+
+---
+
+### System Overview
+
+- **Input:** Leaf image uploaded by user
+- **Processing:** Image is preprocessed and passed through a trained MobileNetV2 model
+- **Output:** Predicted disease class displayed to the user
+
+---
+
+### Dataflow Diagram
+
+![Dataflow Diagram](https://i.imgur.com/8Qw6QwB.png)
+
+*Figure: Data flows from user upload, through preprocessing, model inference, and result display.*
+
+---
+
+### Key Code Snippets
+
+#### 1. Data Augmentation and Loading
+```python
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+train_datagen = ImageDataGenerator(
+    rescale=1./255,
+    rotation_range=30,
+    width_shift_range=0.2,
+    height_shift_range=0.2,
+    shear_range=0.2,
+    zoom_range=0.2,
+    horizontal_flip=True,
+    validation_split=0.2
+)
+```
+
+#### 2. Model Building (Transfer Learning)
+```python
+from tensorflow.keras.applications import MobileNetV2
+base_model = MobileNetV2(weights='imagenet', include_top=False, input_shape=(224, 224, 3))
+base_model.trainable = False
+# Add custom layers
+```
+
+#### 3. Flask Prediction Endpoint
+```python
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    # ...existing code...
+    if file:
+        # Preprocess and predict
+        preds = model.predict(x)
+        pred_label = class_labels[np.argmax(preds)]
+        prediction = f"Prediction: {pred_label}"
+    # ...existing code...
+```
+
+---
+
+### Sample UI
+
+![Sample UI](https://i.imgur.com/1Q9QwQw.png)
+
+*Figure: Simple web interface for uploading images and viewing predictions.*
+
+---
+
+### Humanized Story
+
+Ravi, a farmer, notices unusual spots on his tomato plants. Unsure if it's a serious disease, he snaps a photo and uploads it to the web app. Instantly, the system analyzes the image and tells him it's "Tomato Early Blight." With this knowledge, Ravi can take timely action, saving his crop and income.
+
+---
+
+### Conclusion
+
+This prototype demonstrates how AI and deep learning can empower farmers with fast, accurate disease diagnosis, reducing crop loss and improving food security.
+
+---
+
+*For more details, see the codebase and README.*

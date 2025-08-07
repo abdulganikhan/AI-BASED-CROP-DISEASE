@@ -1,0 +1,10 @@
+# Ignore dataset, virtual environment, and outputs
+/dataset/
+/.venv/
+*.h5
+*.png
+__pycache__/
+*.pyc
+.DS_Store
+.env
+outputs/

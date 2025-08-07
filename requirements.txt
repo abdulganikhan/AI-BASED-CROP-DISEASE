@@ -1,0 +1,9 @@
+# requirements.txt
+# List of required packages for the project
+
+tensorflow
+keras
+flask
+pillow
+numpy
+matplotlib

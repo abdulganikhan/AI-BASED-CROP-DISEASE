@@ -1,0 +1,63 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Disease Detection</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background: #f8f9fa; }
+        .container { max-width: 500px; margin-top: 50px; }
+        .result { margin-top: 20px; }
+        img { max-width: 100%; height: auto; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<div class="container shadow p-4 bg-white rounded">
+    <h2 class="mb-4 text-center text-success">AI-Based Crop & Leaf Disease Detection</h2>
+    <form method="post" enctype="multipart/form-data" class="mb-4">
+        <div class="mb-3">
+            <label for="file" class="form-label">Upload a leaf image (Potato or Tomato):</label>
+            <input class="form-control" type="file" name="file" id="file" accept="image/*" required>
+        </div>
+        <button class="btn btn-success w-100" type="submit">Predict Disease</button>
+    </form>
+
+    {% if prediction %}
+    <div class="alert alert-info result">
+        <strong>{{ prediction }}</strong>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+            {% if confidence is not none %}
+            <span class="badge bg-primary flex-fill">Confidence: {{ (confidence * 100) | round(2) }}%</span>
+            {% endif %}
+            {% if suggestion %}
+            <span class="badge bg-warning text-dark flex-fill text-wrap" style="white-space: normal; word-break: break-word; max-width: 100%;">Suggestion: {{ suggestion }}</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if filename %}
+    <div class="text-center">
+        <img src="{{ url_for('static', filename=filename) }}" alt="Uploaded Image" class="img-thumbnail mt-3 shadow" style="max-height: 300px;">
+    </div>
+    {% endif %}
+
+    <hr class="my-4">
+    <div class="card mt-4">
+        <div class="card-header bg-success text-white">Supported Crops & Diseases</div>
+        <div class="card-body">
+            <ul>
+                <li><strong>Potato</strong>: Early blight, Late blight, Healthy</li>
+                <li><strong>Tomato</strong>: Early blight, Late blight, Leaf Mold, Septoria leaf spot, Spider mites, Target Spot, Mosaic virus, Yellow Leaf Curl Virus, Healthy</li>
+            </ul>
+            <p class="mb-0"><em>Upload a clear image of a single leaf for best results.</em></p>
+        </div>
+    </div>
+
+    <footer class="mt-5 text-center text-muted small">
+        &copy; {{ 2025 }} AI Crop & Leaf Disease Detector | <a href="https://plantvillage.psu.edu/" target="_blank">PlantVillage</a> dataset powered
+    </footer>
+</div>
+</body>
+</html>
